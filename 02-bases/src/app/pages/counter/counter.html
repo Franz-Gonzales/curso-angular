@@ -1,0 +1,11 @@
+<div class="counter-container">
+  <h1>Mi primer componente</h1>
+
+  <h3>Contador: {{ contador }}</h3>
+  <h3>ContadorSignal: {{ counterSignal() }}</h3>
+  <h3>Total: {{ total() }}</h3>
+  <button (click)="incrementar(1)">+</button>
+  <button (click)="incrementar(-1)">-</button>
+  <button (click)="restarCounter()">Reset</button>
+</div>
+

@@ -1,0 +1,19 @@
+<section>
+  <h1 class="text-2xl font-bold text-center">Buscar por región</h1>
+  @for (region of regions; track region) {
+    <button
+      (click)="query.set(region)"
+      class="btn btn-outline mr-2 w-[100px]"
+      [class.btn-primary]="query() === region"
+    >
+      {{ region }}
+    </button>
+  }
+</section>
+
+<app-country-list
+  [countries]="regionCountriesResource.value() ?? []"
+  [errorMessage]="regionCountriesResource.error()"
+  [isLoading]="regionCountriesResource.isLoading()"
+  [isEmpty]="regionCountriesResource.value()?.length === 0"
+/>

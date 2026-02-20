@@ -1,0 +1,14 @@
+<h3>{{list()}} fuertes: </h3>
+    @for(character of characters(); track character.id; let idx = $index){
+      <ul>
+
+        @if(character.power >= 7000){
+          <span>{{idx + 1}} - {{character.name}}</span>
+          <strong [class.text-danger]="character.power > 9000" [class.text-primary]="character.power <= 8000">
+            ({{character.power}})
+          </strong>
+          } @else {
+          <p>Aqui no hay</p>
+        }
+      </ul>
+    }

@@ -1,0 +1,87 @@
+<section class="mx-5 mb-5">
+  <h1 class="text-2xl font-bold">Pipes no tan comunes</h1>
+  <h3 class="text-xl font-thin">Pipes incluidos en Angular</h3>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+  <app-card title="I18nSelectPipe">
+    <p>
+      Hola {{ client().name }} es un placer {{ client().gender | i18nSelect : invitationMap }} a
+      nuestro evento.
+    </p>
+    <button class="btn btn-primary" (click)="changeClient()">Click me</button>
+  </app-card>
+
+  <app-card title="I18nPluralPipe">
+    <p>Actualmente {{ clients().length | i18nPlural : clientMap() }}.</p>
+    <button [disabled]="clients().length === 0" class="btn btn-primary" (click)="deleteClient()">
+      Borrar Client
+    </button>
+  </app-card>
+
+  <app-card title="SlicePipe">
+    <b>Original</b>
+    <p class="text-primary">{{ clients().join(', ') }}</p>
+
+    <b class="mt-2">Slice:0:2</b>
+    <p class="text-primary">{{ clients() | slice : 0 : 2 }}</p>
+
+    <b class="mt-2">Slice:1:2</b>
+    <p class="text-primary">{{ clients() | slice : 1 : 2 }}</p>
+
+    <b class="mt-2">Slice:1:3</b>
+    <p class="text-primary">{{ clients() | slice : 1 : 3 }}</p>
+
+    <b class="mt-2">Slice:3:4</b>
+    <p class="text-primary">{{ clients() | slice : 3 : 4 }}</p>
+
+    <b class="mt-2">Slice:0:-3</b>
+    <p class="text-primary">{{ clients() | slice : 0 : -3 }}</p>
+  </app-card>
+
+  <app-card title="JsonPipe">
+    <pre class="text-primary">{{ clients() | json }}</pre>
+    <pre class="text-primary">{{ client() | json }}</pre>
+    <p class="text-primary">{{ clients().join(', ') | json | uppercase }}</p>
+  </app-card>
+
+  <app-card title="KeyValuePipe">
+    <!-- <pre class="text-primary">{{ person | keyvalue | json}}</pre> -->
+
+    <ul>
+      @for (item of person | keyvalue ; track $index){
+        <li>
+          <strong class="text-primary">{{item.key | titlecase}}</strong>
+          <span>
+            {{item.value}}
+          </span>
+        </li>
+
+      }
+    </ul>
+  </app-card>
+
+  <app-card title="AsyncPipe">
+    <p class="text-purple-700">{{ promiseValue | async }}</p>
+
+    @if (promiseValue | async; as value) {
+      <p class="text-primary">El valor es: {{ value }}</p>
+    }
+
+    @else {
+      <p class="text-accent">Espere Porfavor</p>
+    }
+
+    <!-- Con Obserbable -->
+    <h1 class="text-2xl">Observable Timer</h1>
+    <p class="text-purple-700">{{ myObservableTimer | async }}</p>
+
+    @if (myObservableTimer | async; as value) {
+      <p class="text-primary">El valor del observable es: {{ value }}</p>
+    }
+
+    @else {
+      <p class="text-accent">Cargando</p>
+    }
+  </app-card>
+</div>

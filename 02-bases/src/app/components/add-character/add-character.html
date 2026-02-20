@@ -1,0 +1,19 @@
+ <h3>Agregar: {{name()}}</h3>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre"
+      [value]="name()"
+      (change)="name.set($event.target.value)"
+      (input)="name.set($event.target.value)"
+      >
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Poder"
+      [value]="power()"
+      (change)="power.set(+$event.target.value)"
+      (input)="power.set(+numberInput.value)"
+      #numberInput
+      >
+    <button (click)="addCharacter()" class="mt-2 btn btn-primary">Agregar</button>

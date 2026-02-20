@@ -1,0 +1,12 @@
+<app-search-input
+  (valueSeach)="query.set($event)"
+  placeholder="Buscar por capital de mi país"
+  [initialValue]="query()" />
+
+<app-country-list
+  [countries]="countryResource.value() ?? []"
+  [errorMessage]="countryResource.error()"
+  [isLoading]="countryResource.isLoading()"
+  [isEmpty]="countryResource.value()?.length === 0"
+  />
+

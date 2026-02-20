@@ -1,0 +1,46 @@
+<h1>Dragon Ball</h1>
+<hr>
+<section class="row">
+
+  <div class="con-12 col-sm-6">
+    <h3>Agregar: {{name()}}</h3>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre"
+      [value]="name()"
+      (change)="name.set($event.target.value)"
+      (input)="name.set($event.target.value)"
+      >
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Poder"
+      [value]="power()"
+      (change)="power.set(+$event.target.value)"
+      (input)="power.set(+numberInput.value)"
+      #numberInput
+      >
+    <button (click)="addCharacter()" class="mt-2 btn btn-primary">Agregar</button>
+  </div>
+
+
+  <div class="col-12 col-sm-6">
+
+    <h3>Listado de personajes fuertes: </h3>
+    <ol>
+      @for(character of characters(); track character.id; let idx = $index){
+      <ul>
+        @if(character.power >= 7000){
+        <span>{{idx + 1}} - {{character.name}}</span>
+        <strong [class.text-danger]="character.power > 9000" [class.text-primary]="character.power <= 8000">
+          ({{character.power}})
+        </strong>
+        } @else {
+        <p>Aqui no hay</p>
+        }
+      </ul>
+      }
+    </ol>
+  </div>
+</section>
